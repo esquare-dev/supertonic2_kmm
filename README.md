@@ -57,3 +57,10 @@ composeApp → supertonic → onnxruntime
 ### iOS
 
 Xcode에서 `iosApp/iosApp.xcworkspace`를 열고 실행합니다.
+
+아직 onnx runtime에 대해서 undefined symbol error가 발생합니다.
+추후 아래 내용을 좋은 방향으로 수정합니다.
+https://github.com/maplibre/maplibre-compose/blob/main/buildSrc/src/main/kotlin/spm-maplibre.gradle.kts
+https://github.com/DevGitPit/supertonic
+https://kotlinlang.org/docs/multiplatform/multiplatform-spm-import.html#specific-deployment-versions
+
