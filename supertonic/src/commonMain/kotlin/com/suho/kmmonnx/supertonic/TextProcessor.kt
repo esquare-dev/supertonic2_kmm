@@ -3,6 +3,8 @@ package com.suho.kmmonnx.supertonic
 class TextProcessor(private val indexer: IntArray) {
 
     companion object {
+        private val HANGUL_SYLLABLE_RANGE = 0xAC00..0xD7A3
+
         private val EMOJI_RANGES = listOf(
             0x1F600..0x1F64F, 0x1F300..0x1F5FF, 0x1F680..0x1F6FF,
             0x1F700..0x1F77F, 0x1F780..0x1F7FF, 0x1F800..0x1F8FF,
@@ -66,13 +68,14 @@ class TextProcessor(private val indexer: IntArray) {
 
     fun processText(text: String, lang: String): Pair<LongArray, FloatArray> {
         val preprocessed = preprocessText(text, lang)
-        val textLen = preprocessed.length
-        val textIds = LongArray(textLen)
-        for (i in 0 until textLen) {
-            val cp = preprocessed[i].code
-            textIds[i] = if (cp in indexer.indices) indexer[cp].toLong() else 0L
+        val ids = mutableListOf<Long>()
+        for (ch in preprocessed) {
+            val cp = ch.code
+            val mapped = if (cp in indexer.indices) indexer[cp] else -1
+            if (mapped >= 0) ids.add(mapped.toLong())
         }
-        val textMask = FloatArray(textLen) { 1.0f }
+        val textIds = ids.toLongArray()
+        val textMask = FloatArray(textIds.size) { 1.0f }
         return textIds to textMask
     }
 
@@ -86,6 +89,7 @@ class TextProcessor(private val indexer: IntArray) {
         t = removeDuplicateQuotes(t)
         t = cleanWhitespace(t)
         t = addPeriodIfNeeded(t)
+        t = decomposeHangul(t)
         if (lang != null) t = "<$lang>$t</$lang>"
         return t
     }
@@ -156,5 +160,22 @@ class TextProcessor(private val indexer: IntArray) {
     private fun addPeriodIfNeeded(text: String): String {
         if (text.isEmpty()) return text
         return if (text.last() in ENDING_PUNCTUATION) text else "$text."
+    }
+
+    private fun decomposeHangul(text: String): String {
+        val sb = StringBuilder(text.length * 3)
+        for (ch in text) {
+            val cp = ch.code
+            if (cp in HANGUL_SYLLABLE_RANGE) {
+                val si = cp - 0xAC00
+                sb.append((0x1100 + si / (21 * 28)).toChar())
+                sb.append((0x1161 + (si % (21 * 28)) / 28).toChar())
+                val trailing = si % 28
+                if (trailing > 0) sb.append((0x11A7 + trailing).toChar())
+            } else {
+                sb.append(ch)
+            }
+        }
+        return sb.toString()
     }
 }
