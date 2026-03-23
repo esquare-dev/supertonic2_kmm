@@ -25,6 +25,11 @@ dependencyResolutionManagement {
             }
         }
         mavenCentral()
+        maven("https://maven.universablockchain.com/") {
+            content {
+                includeGroup("net.sergeych")
+            }
+        }
     }
 }
 

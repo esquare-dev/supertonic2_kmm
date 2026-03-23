@@ -26,6 +26,7 @@ composeApp → supertonic → onnxruntime
 | [Microsoft ONNX Runtime](https://github.com/microsoft/onnxruntime) | 크로스플랫폼 ML 추론 엔진 | MIT |
 | [Supertonic 2](https://huggingface.co/Supertone/supertonic-2) | TTS 모델 ([GitHub](https://github.com/supertone-inc/supertonic)) | 모델 페이지 참고 |
 | [basic-sound](https://github.com/LexiLabs-App/basic-sound) | Kotlin Multiplatform 오디오 재생 | MIT |
+| [mp_stools](https://github.com/sergeych/mp_stools) | 멀티플랫폼 `sprintf` / 문자열 포맷 (`composeApp` UI) | MIT |
 
 ## 빌드 및 실행
 

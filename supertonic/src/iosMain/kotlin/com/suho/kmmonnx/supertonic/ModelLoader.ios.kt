@@ -20,6 +20,6 @@ internal actual suspend fun createSessionFromResource(
 @OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
 internal actual suspend fun readTextFile(filePath: String): String {
     @Suppress("CAST_NEVER_SUCCEEDS")
-    return (NSString.stringWithContentsOfFile(filePath, NSUTF8StringEncoding, null) as? String)
+    return NSString.stringWithContentsOfFile(filePath, NSUTF8StringEncoding, null)
         ?: error("Failed to read file: $filePath")
 }

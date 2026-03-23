@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import app.lexilabs.basic.sound.Audio
 import app.lexilabs.basic.sound.ExperimentalBasicSound
 import com.suho.kmmonnx.supertonic.ModelSource
+import net.sergeych.sprintf.sprintf
 import com.suho.kmmonnx.supertonic.SupertonicTTS
 import com.suho.kmmonnx.supertonic.VoiceStyle
 import kotlinx.coroutines.Dispatchers
@@ -129,7 +130,7 @@ fun App() {
 
                 // Speed slider
                 Text(
-                    text = "Speed: ${"%.2f".format(speed)}",
+                    text = "Speed: ${"%.2f".sprintf(speed)}",
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -248,7 +249,7 @@ fun App() {
                                     val wavPath = savePcmAsWav(pcmData, tts.sampleRate)
 
                                     audio?.release()
-                                    val duration = "%.1f".format(pcmData.size / 44100.0)
+                                    val duration = "%.1f".sprintf(pcmData.size / 44100.0)
                                     status = "Playing (${duration}s)"
                                     val newAudio = Audio(wavPath, autoPlay = true)
                                     newAudio.load()

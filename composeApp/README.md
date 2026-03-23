@@ -151,6 +151,7 @@ Xcode에서 `iosApp/iosApp.xcworkspace`를 열고 실행합니다.
 composeApp → supertonic → onnxruntime
                  ↑
            basic-sound (오디오 재생)
+           mp_stools (sprintf / 포맷)
 ```
 
 ## Android 설정
